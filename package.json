@@ -1,0 +1,17 @@
+{
+  "name": "davidebin-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/fetch-notion.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "astro": "^5.18.2"
+  }
+}
