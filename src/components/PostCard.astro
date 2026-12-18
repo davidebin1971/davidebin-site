@@ -1,0 +1,17 @@
+---
+import { formatDate } from '../lib/posts.js';
+const { post } = Astro.props;
+---
+<a class="card post-card" href={`/blog/${post.slug}/`} data-category={post.category}>
+  <div class="post-card__media">
+    {post.cover && <img src={post.cover} alt="" loading="lazy">}
+  </div>
+  <div class="post-card__body">
+    <div class="meta">
+      {post.category && <span class="badge badge--accent">{post.category}</span>}
+      <span class="data">{formatDate(post.date)}</span>
+    </div>
+    <h3>{post.title}</h3>
+    {post.excerpt && <p class="small">{post.excerpt}</p>}
+  </div>
+</a>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site.js';
+---
+<Base title="Informativa privacy" description="Come uso i dati inviati con il modulo contatti di davidebin.org.">
+  <div class="page-text">
+    <p class="label">Privacy</p>
+    <h1 class="display" style="font-size: 44px; line-height: 50px">Informativa privacy</h1>
+    <p class="lead">Questo sito raccoglie dati personali solo quando mi scrivi con il modulo contatti.</p>
+
+    <h2>Titolare del trattamento</h2>
+    <p>Davide Bin{SITE.vat ? `, P.IVA ${SITE.vat}` : ''}. Contatto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>Quali dati e perché</h2>
+    <p>Nome, azienda, email e il testo del messaggio che invii con il modulo. Li uso solo per risponderti e per gestire l'eventuale rapporto che ne nasce. La base giuridica è la tua richiesta di essere ricontattato.</p>
+
+    <h2>Per quanto tempo</h2>
+    <p>Conservo i messaggi per il tempo necessario a rispondere e a seguire il rapporto di lavoro, e non oltre quanto richiesto dalla legge.</p>
+
+    <h2>Chi li tratta</h2>
+    <p>Il sito è ospitato da Cloudflare. I messaggi del modulo arrivano a un sistema di automazione che gestisco direttamente. Non cedo i dati a terzi e non li uso per marketing.</p>
+
+    <h2>Cookie</h2>
+    <p>Il sito non usa cookie di profilazione né strumenti di analisi che tracciano i visitatori. I caratteri tipografici sono ospitati sul sito stesso, senza chiamate a servizi esterni.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli o cancellarli scrivendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.</p>
+  </div>
+</Base>

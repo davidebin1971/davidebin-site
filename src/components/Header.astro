@@ -1,0 +1,35 @@
+---
+import { SITE, NAV } from '../lib/site.js';
+const { current = '' } = Astro.props;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Davide Bin, torna all'inizio">
+      <img src="/img/logo.svg" alt="" width="30" height="34">
+      <span>Davide Bin</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav" id="menu" aria-label="Principale">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={item.key && item.key === current ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a class="btn btn--primary btn--sm" href={SITE.calendar}>Prenota una call</a>
+    </nav>
+  </div>
+</header>
+<script>
+  {
+    const button = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    if (button && menu) {
+      const close = () => { menu.classList.remove('is-open'); button.setAttribute('aria-expanded', 'false'); };
+      button.addEventListener('click', () => {
+        const open = !menu.classList.contains('is-open');
+        menu.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', String(open));
+      });
+      menu.addEventListener('click', (e) => { if (e.target instanceof HTMLAnchorElement) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    }
+  }
+</script>

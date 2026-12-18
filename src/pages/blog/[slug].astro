@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allPosts, formatDate } from '../../lib/posts.js';
+import { SITE } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return allPosts().map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.date,
+  image: post.cover ? new URL(post.cover, Astro.site).href : undefined,
+  author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<Base title={post.title} description={post.excerpt || SITE.description} image={post.cover || undefined} type="article" current="blog" jsonld={jsonld}>
+  <article>
+    <header class="stack article-head">
+      <a class="back" href="/blog/">← Tutti gli articoli</a>
+      <div class="meta">
+        {post.category && <span class="badge badge--accent">{post.category}</span>}
+        <span class="data"><time datetime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min di lettura</span>
+      </div>
+      <h1 class="display">{post.title}</h1>
+      {post.excerpt && <p class="lead">{post.excerpt}</p>}
+      <div class="author">
+        <img src="/img/davide-bin-avatar.jpg" alt="" width="44" height="44">
+        <span><strong>Davide Bin</strong><br><span style="color: var(--ink-muted)">{SITE.role}</span></span>
+      </div>
+    </header>
+    {post.cover && <div class="article-cover"><img src={post.cover} alt="" fetchpriority="high"></div>}
+    <div class="prose" set:html={post.html} />
+  </article>
+  <aside class="author-box">
+    <div class="card">
+      <img src="/img/davide-bin-avatar.jpg" alt="" width="64" height="64">
+      <div style="flex: 1 1 260px; min-width: 0">
+        <p style="font-weight: 600">Davide Bin</p>
+        <p class="small" style="margin-top: 4px">{SITE.role} per le PMI manifatturiere. Quando non lavoro: moto, batteria, fotografia.</p>
+      </div>
+      <a class="btn btn--primary" href={SITE.calendar}>Prenota una call</a>
+    </div>
+    <p style="margin-top: 32px"><a href="/blog/" style="font-weight: 600; text-decoration: none">← Tutti gli articoli</a></p>
+  </aside>
+</Base>

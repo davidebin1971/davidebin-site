@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { allPosts, formatDate, CATEGORIES } from '../../lib/posts.js';
+
+const posts = allPosts();
+const [featured, ...rest] = posts;
+const used = CATEGORIES.filter((c) => posts.some((p) => p.category === c));
+---
+<Base title="Blog" description="Knowledge management, manifatturiero e AI per le PMI. E ogni tanto moto, musica e quello che mi capita." current="blog">
+  <section class="section" style="padding-bottom: 48px">
+    <div class="container stack" style="gap: 20px">
+      <div class="rule"></div>
+      <p class="label">Blog</p>
+      <h1 class="display" style="max-width: 760px">Scrivere per capire.</h1>
+      <p class="lead" style="max-width: 680px">Knowledge management, manifatturiero e AI per le PMI. E ogni tanto moto, musica e quello che mi capita.</p>
+      {used.length > 1 && (
+        <div class="row filters" role="group" aria-label="Filtra per categoria">
+          <button class="chip" type="button" aria-pressed="true" data-filter="">Tutti</button>
+          {used.map((c) => <button class="chip" type="button" aria-pressed="false" data-filter={c}>{c}</button>)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {featured ? (
+    <>
+      <section style="padding: 0 24px 64px">
+        <div class="container" style="padding: 0">
+          <a class="card featured" href={`/blog/${featured.slug}/`} data-category={featured.category}>
+            <div class="featured__media">{featured.cover && <img src={featured.cover} alt="">}</div>
+            <div class="featured__body">
+              <div class="meta">
+                {featured.category && <span class="badge badge--accent">{featured.category}</span>}
+                <span class="data">{formatDate(featured.date)}</span>
+              </div>
+              <h2>{featured.title}</h2>
+              {featured.excerpt && <p style="color: var(--ink-muted)">{featured.excerpt}</p>}
+              <span class="link" style="color: var(--primary)">Leggi l'articolo →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+      {rest.length > 0 && (
+        <section style="padding: 0 24px 96px">
+          <div class="container stack" style="padding: 0; gap: 32px">
+            <h2 class="h2" style="font-size: 32px; line-height: 38px; border-top: 1px solid var(--line); padding-top: 32px">Articoli recenti</h2>
+            <div class="row posts">{rest.map((p) => <PostCard post={p} />)}</div>
+          </div>
+        </section>
+      )}
+      <p class="empty" id="no-results" hidden>Nessun articolo in questa categoria, per ora.</p>
+    </>
+  ) : (
+    <p class="empty">Il primo articolo sta arrivando.</p>
+  )}
+</Base>
+<script>
+  {
+    const chips = [...document.querySelectorAll('[data-filter]')];
+    const items = [...document.querySelectorAll('a[data-category]')];
+    const none = document.getElementById('no-results');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const f = chip.getAttribute('data-filter');
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      let shown = 0;
+      items.forEach((el) => {
+        const ok = !f || el.getAttribute('data-category') === f;
+        el.toggleAttribute('hidden', !ok);
+        el.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (none) none.hidden = shown > 0;
+    }));
+  }
+</script>

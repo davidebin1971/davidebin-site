@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site.js';
+
+const roles = [
+  { title: 'Mechanical Project Manager', text: "Vent'anni a fondare e dirigere uno studio di progettazione meccanica, da progettista senior nell'automotive e nel packaging alimentare." },
+  { title: 'Technical Communicator & Illustrator', text: 'Comunicazione tecnica per macchine utensili, trasportatori e impianti; illustrazioni per manutenzione, ricambi e distinte interattive.' },
+  { title: 'Platform Advisor', text: "Affianco le direzioni nella scelta e nell'uso delle piattaforme cloud per comunicazione, collaborazione e knowledge base." },
+  { title: 'Brevetti & Prototipi', text: 'Accompagno le idee dei clienti fino al prototipo e alla stesura del brevetto, facendo dialogare discipline diverse.' },
+];
+
+const sectors = [
+  { title: 'Automotive', text: 'Linee di lavorazione, montaggio e saldatura. Robotica.' },
+  { title: 'Alimentare · Food & Beverage', text: 'Packaging primario, secondario e terziario.' },
+  { title: 'Ufficio tecnico meccanico', text: 'Gestione, codifica, CAD 3D, PDM e distinte base.' },
+];
+
+const brands = [
+  {
+    name: 'Making in Italy', label: 'Consulenza · Conoscenza', url: 'https://makinginitaly.com', host: 'makinginitaly.com',
+    text: "Mappo la conoscenza di ogni dipartimento con il framework CPK®, la porto in spazi di lavoro su Notion e attivo agenti AI sui processi reali dell'impresa.",
+    items: ['Mappatura della conoscenza per dipartimento', 'Spazi di lavoro su Notion', 'Agenti AI sui processi reali'],
+    forWho: 'Per direzioni generali e responsabili di processo che vogliono uscire dalla dipendenza da singole persone.',
+  },
+  {
+    name: 'Documentazione.tech', label: 'Documentazione tecnica · AI', url: 'https://www.documentazione.tech', host: 'documentazione.tech',
+    text: 'Trasformo manuali e fascicoli tecnici da costo ad asset: documentazione in cloud, procedure interattive 3D, analisi dei rischi.',
+    items: ['Documentazione cloud e procedure 3D', 'Fascicolo tecnico digitale e analisi dei rischi', 'Dalla Direttiva 2006/42/CE al Regolamento (UE) 2023/1230, in vigore da gennaio 2027'],
+    forWho: 'Per uffici tecnici e responsabili della documentazione che devono trasformare i manuali da costo ad asset.',
+  },
+  {
+    name: 'CPK® Academy', label: 'Formazione · Direzioni', url: 'https://www.cpkacademy.it', host: 'cpkacademy.it',
+    text: 'Due giornate di formazione operativa per CEO e direzioni di PMI manifatturiere.',
+    items: ['Cattura della conoscenza e mappatura dei processi', 'Configurazione dello stack tecnologico', "Operatività immediata con l'AI"],
+    forWho: "Per imprenditori che vogliono portare l'azienda dalla testa di poche persone a un sistema condivisibile.",
+  },
+];
+
+// Per aggiungere una foto: mettila in public/img/passioni/ e scrivi qui il percorso in "img".
+const passions = [
+  { num: '01 — Adventure touring', title: 'In moto sulle Alpi piemontesi', img: '', alt: 'In moto sulle Alpi piemontesi',
+    text: "Yamaha Super Ténéré per i viaggi lunghi, Fantic quando lo sterrato comincia davvero. Colli, valli e passi del Piemonte, una curva dopo l'altra: niente notifiche, niente riunioni, solo strada, peso ed equilibrio." },
+  { num: '02 — Prog drummer', title: 'Rock, metal e tempi dispari', img: '', alt: 'Alla batteria',
+    text: "Suono la batteria nei Villa Chimera: rock, metal, progressive, crossover. Strutture intricate, tempi che non tornano, sezioni che cambiano peso da una battuta all'altra. Quando voglio capire cosa sto davvero suonando, registro su REAPER.",
+    link: { href: SITE.spotify, label: 'Ascolta Villa Chimera su Spotify →' } },
+  { num: '03 — Scrittura', title: 'Scrivere per capire', img: '', alt: 'Scrittura',
+    text: "Scrivo sul blog di knowledge management, di manifatturiero e di AI, ma anche di moto, di musica e di quello che mi capita. Se non riesco a spiegare una cosa per iscritto, vuol dire che non l'ho ancora capita.",
+    link: { href: '/blog/', label: 'Vai al blog →' } },
+  { num: '04 — Fotografia', title: 'Street, ritratto e droni', img: '', alt: 'Fotografia',
+    text: "Mi sono formato sulla fotografia di strada e sul ritratto, dove conta l'attimo. Adesso porto il drone nei viaggi in moto: certi paesaggi del Piemonte si capiscono solo dall'alto." },
+];
+---
+<Base>
+  <!-- HERO -->
+  <section class="section hero" id="top">
+    <div class="container row hero__grid">
+      <div class="stack hero__copy">
+        <div class="rule"></div>
+        <p class="label">Knowledge Strategist</p>
+        <h1 class="display">Vent'anni di ufficio tecnico. Oggi metto in ordine la conoscenza delle PMI manifatturiere.</h1>
+        <p class="lead" style="max-width: 600px">Il sapere che fa funzionare un'azienda manifatturiera vive nella testa di poche persone, in cartelle condivise e in PDF che nessuno apre. Lo trasformo in un sistema che l'azienda possiede, ritrova e attiva con l'AI.</p>
+        <div class="row actions">
+          <a class="btn btn--primary btn--lg" href={SITE.calendar}>Prenota una call <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--secondary btn--lg" href="#contatti">Scrivimi</a>
+        </div>
+        <p class="data">{SITE.locations} — in tutta Italia</p>
+      </div>
+      <div class="hero__photo">
+        <picture>
+          <source srcset="/img/davide-bin-ritratto.webp" type="image/webp">
+          <img src="/img/davide-bin-ritratto.jpg" alt="Davide Bin, ritratto" width="960" height="1440" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHI SONO -->
+  <section class="section section--surface" id="chi-sono">
+    <div class="container">
+      <div class="row about">
+        <div class="stack about__text">
+          <p class="label">Chi sono</p>
+          <h2 class="h2">Dal tavolo da disegno ho imparato quanto costa il sapere che si perde.</h2>
+          <p>Per vent'anni ho fondato e diretto uno studio di progettazione meccanica. Ho disegnato linee di lavorazione, montaggio e saldatura per l'automotive, linee di packaging per il food &amp; beverage, e ho gestito uffici tecnici dall'interno.</p>
+          <p>In ogni progetto ho visto la stessa cosa: le soluzioni migliori vivevano nella testa di un progettista, in una revisione mai archiviata, in una mail. Quando quella persona cambiava ruolo, l'azienda ricominciava da capo.</p>
+          <p>Oggi porto quell'esperienza alle direzioni: mappo il sapere tecnico, lo metto su una piattaforma condivisa e lo rendo attivabile dall'AI.</p>
+        </div>
+        <div class="stack sectors">
+          <h3 class="label label--muted">Settori di competenza</h3>
+          {sectors.map((s) => (
+            <div class="sector"><h3>{s.title}</h3><p>{s.text}</p></div>
+          ))}
+        </div>
+      </div>
+      <div class="row roles">
+        {roles.map((r, i) => (
+          <div class="card stack role">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{r.title}</h3>
+            <p class="small">{r.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COSA FACCIO -->
+  <section class="section" id="cosa-faccio">
+    <div class="container">
+      <div class="stack section-head">
+        <p class="label">Cosa faccio</p>
+        <h2 class="h2">Tre marchi, un obiettivo: rendere il sapere dell'impresa visibile, riusabile, attivabile.</h2>
+      </div>
+      <div class="row brands">
+        {brands.map((b) => (
+          <article class="card stack brand-card">
+            <span class="label">{b.label}</span>
+            <h3>{b.name}</h3>
+            <p>{b.text}</p>
+            <ul>{b.items.map((it) => <li>{it}</li>)}</ul>
+            <p class="for">{b.forWho}</p>
+            <a class="link" href={b.url}>{b.host} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METODO -->
+  <section class="section section--surface" id="metodo" style="border-bottom: 0">
+    <div class="container">
+      <div class="stack section-head">
+        <p class="label">Metodo</p>
+        <h2 class="h2">Metodi nati sul campo, con clienti reali e problemi reali.</h2>
+      </div>
+      <div class="row methods">
+        <div class="stack method">
+          <h3 class="h3">CPK® Framework</h3>
+          <p class="data">Company · Project · Knowledge</p>
+          <p>Tre livelli per mappare tutta la conoscenza di un'impresa: dalla strategia (Company) alle iniziative concrete (Project) fino al sapere operativo che le rende possibili (Knowledge).</p>
+          <p>Indipendente dalla tecnologia: SaaS, cloud privato o on-premise, secondo la riservatezza richiesta.</p>
+        </div>
+        <div class="stack method">
+          <h3 class="h3">EXTREME 3D Method</h3>
+          <p class="data">CAD 3D · PDM · Gestionale</p>
+          <p>Per l'ufficio tecnico meccanico: armonizza CAD 3D, PDM e gestionale. Dalla codifica di assiemi e parti alla generazione automatica del codice gestionale sulla distinta base tecnica e di produzione.</p>
+          <p>Testato e implementato presso diversi clienti manifatturieri.</p>
+        </div>
+        <div class="stack method">
+          <h3 class="h3">Stack tecnologico</h3>
+          <p class="data">Scelto perché funziona</p>
+          <div class="stack-list">
+            <div><strong>Notion</strong><span>lavoro e consegna</span></div>
+            <div><strong>n8n su Hetzner</strong><span>automazioni self-hosted</span></div>
+            <div><strong>Claude API e LLM</strong><span>agenti AI</span></div>
+            <div><strong>Integrazioni</strong><span>ERP · MRP · CRM · PDM · PLM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPITOLO 2: PASSIONI -->
+  <section class="section theme-dark passions-section" id="passioni">
+    <div class="container">
+      <div class="stack section-head passions-head" style="margin-bottom: 64px">
+        <div class="rule"></div>
+        <p class="label">Capitolo 2 · Passioni</p>
+        <h2 class="display">Oltre il lavoro.</h2>
+        <p class="lead">Quello che faccio quando non lavoro. Quattro passioni che mi tengono in equilibrio, e qualche altra che non riesco a lasciare.</p>
+      </div>
+      <div class="row passions">
+        {passions.map((p) => (
+          <article class="stack passion">
+            {p.img && <img src={p.img} alt={p.alt} loading="lazy">}
+            <span class="num">{p.num}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            {p.link && <a class="link" href={p.link.href}>{p.link.label}</a>}
+          </article>
+        ))}
+      </div>
+      <p class="passions-more">E poi: circuiti e codice, anime e manga (Goldrake mi ha cresciuto), action figure giapponesi, videogiochi a 8 e 16 bit.</p>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="section" id="contatti">
+    <div class="container row contact">
+      <div class="stack contact__text">
+        <p class="label">Contatti</p>
+        <h2 class="h2">Parliamo della tua azienda.</h2>
+        <p class="lead">Raccontami in due righe la situazione che vuoi affrontare. Rispondo personalmente entro 48 ore.</p>
+        <div class="row actions"><a class="btn btn--primary btn--lg" href={SITE.calendar}>Prenota una call <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="stack contact__links">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={SITE.linkedin}>linkedin.com/in/davidebin</a>
+        </div>
+      </div>
+      <form class="card stack form" method="post" action="/api/contatti">
+        <p class="form-status form-status--ok" id="form-ok" hidden>Grazie, il messaggio è arrivato. Ti rispondo entro 48 ore.</p>
+        <p class="form-status form-status--err" id="form-err" hidden>Il messaggio non è partito. Riprova, oppure scrivimi a {SITE.email}.</p>
+        <div class="row" style="gap: 18px">
+          <label class="field"><span>Nome e cognome</span><input class="input" id="c-nome" name="nome" type="text" autocomplete="name" required maxlength="120"></label>
+          <label class="field"><span>Azienda</span><input class="input" id="c-azienda" name="azienda" type="text" autocomplete="organization" maxlength="160"></label>
+        </div>
+        <label class="field"><span>Email</span><input class="input" id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label class="field"><span>La situazione che vuoi affrontare</span><textarea class="input" id="c-msg" name="messaggio" rows="5" required maxlength="5000"></textarea></label>
+        <label class="hp" aria-hidden="true">Non compilare<input type="text" name="sito" tabindex="-1" autocomplete="off"></label>
+        <div><button class="btn btn--primary" type="submit">Invia messaggio</button></div>
+        <p class="form-note">Uso i tuoi dati solo per risponderti. <a href="/privacy/">Informativa privacy</a>.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  {
+    const state = new URLSearchParams(location.search).get('messaggio');
+    if (state === 'inviato') document.getElementById('form-ok')?.removeAttribute('hidden');
+    if (state === 'errore') document.getElementById('form-err')?.removeAttribute('hidden');
+  }
+</script>
