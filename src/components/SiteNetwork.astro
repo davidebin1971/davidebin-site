@@ -1,24 +1,25 @@
 ---
 // Riquadri in fondo a ogni pagina, prima del footer: rimandano agli altri siti.
 // Per cambiare testi o link modifica l'elenco qui sotto.
+// Ogni riquadro usa i colori del design system del suo marchio (vedi le classi net__tile--*).
 const sites = [
   {
-    name: 'Making in Italy', label: 'Consulenza',
+    key: 'mii', name: 'Making in Italy', label: 'Consulenza',
     text: "Knowledge management e agenti AI per le PMI manifatturiere.",
     url: 'https://makinginitaly.com', host: 'makinginitaly.com',
   },
   {
-    name: 'Documentazione.tech', label: 'Documentazione',
+    key: 'dt', name: 'Documentazione.tech', label: 'Documentazione',
     text: 'Manuali, fascicoli tecnici e procedure 3D, con l’AI.',
     url: 'https://www.documentazione.tech', host: 'documentazione.tech',
   },
   {
-    name: 'KNOOWA', label: 'Web app',
+    key: 'knoowa', name: 'KNOOWA', label: 'Web app',
     text: 'App create con l’AI per i mestieri e la vita di tutti i giorni.',
     url: 'https://www.knoowa.store', host: 'knoowa.store',
   },
   {
-    name: 'CPK® Academy', label: 'Formazione',
+    key: 'cpk', name: 'CPK® Academy', label: 'Formazione',
     text: 'Due giornate operative per CEO e direzioni di PMI.',
     url: 'https://www.cpkacademy.it', host: 'cpkacademy.it',
   },
@@ -33,8 +34,8 @@ const sites = [
     <ul class="net__grid">
       {sites.map((s) => (
         <li>
-          <a class="card net__tile" href={s.url}>
-            <span class="label">{s.label}</span>
+          <a class={`card net__tile net__tile--${s.key}`} href={s.url}>
+            <span class="net__label">{s.label}</span>
             <span class="net__name">{s.name}</span>
             <span class="net__text">{s.text}</span>
             <span class="net__host">{s.host} <span aria-hidden="true">→</span></span>
@@ -51,11 +52,23 @@ const sites = [
   .net__title { font-family: var(--font-serif); font-size: 32px; line-height: 38px; font-weight: 500; letter-spacing: -0.01em; margin: 0; }
   .net__lead { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink-muted); }
   .net__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .net__tile { aspect-ratio: 1 / 1; padding: 24px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
-  .net__tile .label { color: var(--ink-muted); }
-  .net__name { font-family: var(--font-serif); font-size: 24px; line-height: 30px; font-weight: 500; color: var(--ink); }
-  .net__text { font-size: 15px; line-height: 23px; color: var(--ink-muted); }
-  .net__host { margin-top: auto; font-family: var(--font-mono); font-size: 13px; line-height: 18px; color: var(--accent-text); }
+  .net__tile {
+    position: relative; overflow: hidden; aspect-ratio: 1 / 1; padding: 30px 24px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--t-bg); border-color: var(--t-border, transparent); color: var(--t-ink);
+  }
+  .net__tile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--t-bar); }
+  .net__label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-accent); }
+  .net__name { font-family: var(--font-serif); font-size: 24px; line-height: 30px; font-weight: 500; color: var(--t-ink); }
+  .net__text { font-size: 15px; line-height: 23px; color: var(--t-muted); }
+  .net__host { margin-top: auto; font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--t-accent); }
+
+  /* Colori dai design system dei marchi (contrasti testo/fondo tutti sopra 5,5:1) */
+  .net__tile--mii    { --t-bg: #ffffff; --t-border: #ebebeb; --t-ink: #080c1f; --t-muted: #232830; --t-accent: #d1031c; --t-bar: #e62129; }
+  .net__tile--dt     { --t-bg: #0a1a33; --t-ink: #ffffff; --t-muted: #c3d1e6; --t-accent: #ffc20e; --t-bar: #ffc20e; }
+  .net__tile--knoowa { --t-bg: #ffc400; --t-ink: #141414; --t-muted: #141414; --t-accent: #141414;
+                       --t-bar: repeating-linear-gradient(135deg, #141414 0 10px, #ffc400 10px 20px); }
+  .net__tile--cpk    { --t-bg: #1f4f4a; --t-ink: #fcfbf8; --t-muted: #e1ebe8; --t-accent: #f1eadb; --t-bar: #a68a56; }
   .net__tile:hover .net__host { text-decoration: underline; }
   @media (max-width: 960px) { .net__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .net__grid > li { min-width: 0; }
@@ -64,7 +77,7 @@ const sites = [
     .net { padding-top: 56px; padding-bottom: 56px; }
     .net__title { font-size: 26px; line-height: 32px; }
     .net__grid { grid-template-columns: 1fr; gap: 12px; }
-    .net__tile { aspect-ratio: auto; padding: 20px; gap: 6px; }
+    .net__tile { aspect-ratio: auto; padding: 26px 20px 20px; gap: 6px; }
     .net__host { margin-top: 8px; }
   }
 </style>
