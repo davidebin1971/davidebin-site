@@ -47,7 +47,12 @@ const passions = [
     text: "Scrivo sul blog di knowledge management, di manifatturiero e di AI, ma anche di moto, di musica e di quello che mi capita. Se non riesco a spiegare una cosa per iscritto, vuol dire che non l'ho ancora capita.",
     link: { href: '/blog/', label: 'Vai al blog →' } },
   { num: '04 — Fotografia', title: 'Street e ritratto', img: '/img/passioni/street.jpg', alt: 'Un vicolo di un borgo piemontese dopo la pioggia, con case color ocra, lucine sospese e tavolini apparecchiati',
-    text: "Mi sono formato sulla fotografia di strada e sul ritratto, dove conta l'attimo." },
+    text: "Mi sono formato sulla fotografia di strada e sul ritratto, dove conta l'attimo." },  { num: '05 — Manga', title: 'Da destra a sinistra', img: '', alt: '',
+    text: "Ho imparato a leggere al contrario prima ancora di capire perché. Tavole in bianco e nero che raccontano più di tanti film: la libreria è piena, la lista dei desideri lo è ancora di più." },
+  { num: '06 — Anime', title: 'Goldrake mi ha cresciuto', img: '', alt: '',
+    text: "Il resto l'hanno fatto i pomeriggi davanti alla TV, tra robot giganti e sigle cantate a squarciagola. Oggi guardo serie vecchie e nuove con lo stesso entusiasmo, e le sigle le so ancora tutte a memoria." },
+  { num: '07 — Videogiochi', title: '8 e 16 bit, game over compreso', img: '', alt: '',
+    text: "Pixel grossi, musica in chiptune e nessun salvataggio automatico. Ho imparato la pazienza a suon di game over e ogni tanto torno a giocarci: il joystick non perdona, ma insegna." },
 ];
 ---
 <Base>
@@ -167,12 +172,12 @@ const passions = [
         <div class="rule"></div>
         <p class="label">Capitolo 2 · Passioni</p>
         <h2 class="display">Oltre il lavoro.</h2>
-        <p class="lead">Quello che faccio quando non lavoro. Quattro passioni che mi tengono in equilibrio, e qualche altra che non riesco a lasciare.</p>
+        <p class="lead">Quello che faccio quando non lavoro. Sette passioni che mi tengono in equilibrio, e qualche altra che non riesco a lasciare.</p>
       </div>
       <div class="row passions">
         {passions.map((p) => (
           <article class="stack passion">
-            {p.img && <img src={p.img} alt={p.alt} loading="lazy">}
+            {p.img ? <img src={p.img} alt={p.alt} loading="lazy"> : <div class="ph" aria-hidden="true"><span>Immagine in arrivo</span></div>}
             <span class="num">{p.num}</span>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
@@ -180,7 +185,7 @@ const passions = [
           </article>
         ))}
       </div>
-      <p class="passions-more">E poi: anime e manga (Goldrake mi ha cresciuto), action figure giapponesi, videogiochi a 8 e 16 bit.</p>
+      <p class="passions-more">E poi le action figure giapponesi: quelle non si guardano soltanto, si collezionano.</p>
     </div>
   </section>
 
