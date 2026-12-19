@@ -4,7 +4,7 @@ export const SITE = {
   role: 'Knowledge Strategist',
   url: 'https://www.davidebin.org',
   description:
-    "Vent'anni di ufficio tecnico. Oggi metto in ordine la conoscenza delle PMI manifatturiere: knowledge management, documentazione tecnica e formazione con l'AI.",
+    "Vent'anni di ufficio tecnico. Oggi metto in ordine la conoscenza delle aziende: knowledge management, documentazione tecnica e formazione con l'AI.",
   email: 'davide@davidebin.org',
   calendar: 'https://calendar.app.google/Lqtz3tsxCvPQD3sR6',
   linkedin: 'https://www.linkedin.com/in/davidebin',
