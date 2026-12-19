@@ -180,7 +180,8 @@ a.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border
 .passions { gap: 48px 32px; }
 .passion { flex: 1 1 480px; gap: 16px; }
 .passion img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--line); }
-.passion .ph { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); }
+.passion .ph { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius-lg); border: 1px dashed var(--line); background: var(--surface); display: flex; align-items: center; justify-content: center; }
+.passion .ph span { font-family: var(--font-mono); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .passion .num { font-family: var(--font-mono); font-size: 14px; line-height: 20px; color: var(--accent-text); }
 .passion h3 { font-family: var(--font-serif); font-size: 30px; line-height: 36px; font-weight: 500; }
 .passion p { font-size: 16px; line-height: 26px; color: var(--ink-muted); }
