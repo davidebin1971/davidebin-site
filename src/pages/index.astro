@@ -40,18 +40,21 @@ const brands = [
 const passions = [
   { num: '01 — Adventure touring', title: 'In moto sulle Alpi piemontesi', img: '/img/passioni/moto.jpg', alt: 'La Yamaha Super Ténéré blu parcheggiata su uno sterrato in quota, con le Alpi sullo sfondo',
     text: "Yamaha Super Ténéré per i viaggi lunghi, Fantic quando lo sterrato comincia davvero. Colli, valli e passi del Piemonte, una curva dopo l'altra: niente notifiche, niente riunioni, solo strada, peso ed equilibrio." },
-  { num: '02 — Prog drummer', title: 'Rock, metal e tempi dispari', img: '/img/passioni/batteria.jpg', alt: 'Alla batteria elettronica Roland, in sala prove',
+  { num: '02 — Restauro motociclette', title: 'Smontare, capire, rimettere in strada', img: '/img/passioni/restauro.jpg', alt: 'Una Honda Varadero nera restaurata, lucida, parcheggiata su un piazzale al sole',
+    text: "Ogni moto che restauro la smonto fino all'ultima vite: è l'unico modo per capire come ragionava chi l'ha progettata. Ricambi introvabili, pazienza e mani sporche di grasso. La Kawasaki ZRX 1100 è rinata così, e la storia è sul blog.",
+    link: { href: '/blog/kawasaki-zrx-1100-rebuild-2009/', label: 'Leggi il restauro della ZRX →' } },
+  { num: '03 — Prog drummer', title: 'Rock, metal e tempi dispari', img: '/img/passioni/batteria.jpg', alt: 'Alla batteria elettronica Roland, in sala prove',
     text: "Suono la batteria nei Villa Chimera: rock, metal, progressive, crossover. Strutture intricate, tempi che non tornano, sezioni che cambiano peso da una battuta all'altra. Quando voglio capire cosa sto davvero suonando, registro su REAPER.",
     link: { href: SITE.spotify, label: 'Ascolta Villa Chimera su Spotify →' } },
-  { num: '03 — Scrittura', title: 'Scrivere per capire', img: '/img/passioni/scrittura.jpg', alt: 'Un taccuino aperto con appunti scritti a mano e una stilografica, accanto a una vecchia mappa di Saluzzo',
+  { num: '04 — Scrittura', title: 'Scrivere per capire', img: '/img/passioni/scrittura.jpg', alt: 'Un taccuino aperto con appunti scritti a mano e una stilografica, accanto a una vecchia mappa di Saluzzo',
     text: "Scrivo sul blog di knowledge management, di manifatturiero e di AI, ma anche di moto, di musica e di quello che mi capita. Se non riesco a spiegare una cosa per iscritto, vuol dire che non l'ho ancora capita.",
     link: { href: '/blog/', label: 'Vai al blog →' } },
-  { num: '04 — Fotografia', title: 'Street e ritratto', img: '/img/passioni/street.jpg', alt: 'Un vicolo di un borgo piemontese dopo la pioggia, con case color ocra, lucine sospese e tavolini apparecchiati',
-    text: "Mi sono formato sulla fotografia di strada e sul ritratto, dove conta l'attimo." },  { num: '05 — Manga', title: 'Da destra a sinistra', img: '/img/passioni/manga.jpg', alt: 'L di Death Note, accovacciato con il pollice sulle labbra, davanti a tavole del manga in bianco e nero',
+  { num: '05 — Fotografia', title: 'Street e ritratto', img: '/img/passioni/street.jpg', alt: 'Un vicolo di un borgo piemontese dopo la pioggia, con case color ocra, lucine sospese e tavolini apparecchiati',
+    text: "Mi sono formato sulla fotografia di strada e sul ritratto, dove conta l'attimo." },  { num: '06 — Manga', title: 'Da destra a sinistra', img: '/img/passioni/manga.jpg', alt: 'L di Death Note, accovacciato con il pollice sulle labbra, davanti a tavole del manga in bianco e nero',
     text: "Ho imparato a leggere al contrario prima ancora di capire perché. Tavole in bianco e nero che raccontano più di tanti film: la libreria è piena, la lista dei desideri lo è ancora di più." },
-  { num: '06 — Anime', title: 'Goldrake mi ha cresciuto', img: '/img/passioni/anime.jpg', alt: 'Goldrake con i personaggi della serie anime, davanti alle montagne',
+  { num: '07 — Anime', title: 'Goldrake mi ha cresciuto', img: '/img/passioni/anime.jpg', alt: 'Goldrake con i personaggi della serie anime, davanti alle montagne',
     text: "Il resto l'hanno fatto i pomeriggi davanti alla TV, tra robot giganti e sigle cantate a squarciagola. Oggi guardo serie vecchie e nuove con lo stesso entusiasmo, e le sigle le so ancora tutte a memoria." },
-  { num: '07 — Videogiochi', title: '8 e 16 bit, game over compreso', img: '/img/passioni/videogiochi.jpg', alt: 'Copertina di Return to Monkey Island, con Guybrush Threepwood e i pirati della serie',
+  { num: '08 — Videogiochi', title: '8 e 16 bit, game over compreso', img: '/img/passioni/videogiochi.jpg', alt: 'Copertina di Return to Monkey Island, con Guybrush Threepwood e i pirati della serie',
     text: "Pixel grossi, musica in chiptune e nessun salvataggio automatico. Ho imparato la pazienza a suon di game over e ogni tanto torno a giocarci: il joystick non perdona, ma insegna." },
 ];
 ---
@@ -172,7 +175,7 @@ const passions = [
         <div class="rule"></div>
         <p class="label">Capitolo 2 · Passioni</p>
         <h2 class="display">Oltre il lavoro.</h2>
-        <p class="lead">Quello che faccio quando non lavoro. Sette passioni che mi tengono in equilibrio, e qualche altra che non riesco a lasciare.</p>
+        <p class="lead">Quello che faccio quando non lavoro. Otto passioni che mi tengono in equilibrio, e qualche altra che non riesco a lasciare.</p>
       </div>
       <div class="row passions">
         {passions.map((p) => (
