@@ -212,7 +212,7 @@ textarea.input { min-height: 140px; resize: vertical; }
 .featured__media { flex: 1 1 560px; min-width: 0; aspect-ratio: 16 / 10; background: var(--surface-sunken); }
 .featured__media img { width: 100%; height: 100%; object-fit: cover; }
 .featured__body { flex: 1 1 380px; min-width: 0; padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-.featured__body h2 { font-family: var(--font-serif); font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.01em; }
+.featured__body h2, .featured__body h3 { font-family: var(--font-serif); font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.01em; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .posts { gap: 24px; }
 .post-card { flex: 0 1 calc((100% - 48px) / 3); min-width: 280px; overflow: hidden; display: flex; flex-direction: column; }
@@ -270,4 +270,12 @@ a.post-card:hover .post-card__media img { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   a.card:hover, a.post-card:hover .post-card__media img, .btn:hover .arrow { transform: none; }
+}
+
+/* Fascia "Dal blog" in home */
+.blog-head { justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.blog-head__cta { flex: 0 0 auto; }
+@media (max-width: 560px) {
+  .featured__body { padding: 24px; }
+  .featured__body h2, .featured__body h3 { font-size: 28px; line-height: 34px; }
 }
