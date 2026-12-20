@@ -1,6 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site.js';
+import PostCard from '../components/PostCard.astro';
+import { allPosts, formatDate } from '../lib/posts.js';
+
+// Fascia "Dal blog": ultimi 3 articoli pubblicati in Notion.
+// Con un solo articolo lo mostra grande, da 2 in su usa le card.
+const latest = allPosts().slice(0, 3);
 
 const roles = [
   { title: 'Mechanical Project Manager', text: "Vent'anni a fondare e dirigere uno studio di progettazione meccanica, da progettista senior nell'automotive e nel packaging alimentare." },
@@ -190,6 +196,40 @@ const passions = [
       </div>
     </div>
   </section>
+
+  <!-- DAL BLOG -->
+  {latest.length > 0 && (
+  <section class="section section--surface" id="blog">
+    <div class="container">
+      <div class="row blog-head">
+        <div class="stack section-head" style="margin-bottom: 0">
+          <p class="label">Dal blog</p>
+          <h2 class="h2">Appunti di lavoro e di officina.</h2>
+          <p class="lead">Knowledge management, manifatturiero e AI. E ogni tanto moto, restauri e quello che mi capita.</p>
+        </div>
+        <a class="btn btn--secondary blog-head__cta" href="/blog/">Tutti gli articoli <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      {latest.length === 1 ? (
+        <a class="card featured" href={`/blog/${latest[0].slug}/`}>
+          <div class="featured__media">{latest[0].cover && <img src={latest[0].cover} alt="" loading="lazy">}</div>
+          <div class="featured__body">
+            <div class="meta">
+              {latest[0].category && <span class="badge badge--accent">{latest[0].category}</span>}
+              <span class="data">{formatDate(latest[0].date)}</span>
+            </div>
+            <h3>{latest[0].title}</h3>
+            {latest[0].excerpt && <p style="color: var(--ink-muted)">{latest[0].excerpt}</p>}
+            <span class="link" style="color: var(--primary)">Leggi l'articolo →</span>
+          </div>
+        </a>
+      ) : (
+        <div class="row posts">
+          {latest.map((post) => <PostCard post={post} />)}
+        </div>
+      )}
+    </div>
+  </section>
+  )}
 
   <!-- CONTATTI -->
   <section class="section" id="contatti">
