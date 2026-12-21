@@ -222,8 +222,8 @@ const passions = [
               <p class="label">Risultato</p>
               <div class="case__stats">
                 {c.stats.map((st) => (<div class="stat"><strong>{st.value}</strong><span>{st.label}</span></div>))}
+                {c.results.map((r) => (<div class="stat stat--qual"><span class="stat__check" aria-hidden="true">✓</span><span>{r}</span></div>))}
               </div>
-              {c.results.length > 0 && <ul>{c.results.map((r) => <li>{r}</li>)}</ul>}
             </div>
           </article>
         ))}
