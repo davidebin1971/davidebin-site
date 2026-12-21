@@ -215,11 +215,11 @@ const passions = [
               <h3>{c.sector}</h3>
             </div>
             <div class="stack case__body">
-              <div><p class="label label--muted">Problema</p><p>{c.problem}</p></div>
-              <div><p class="label label--muted">Soluzione</p><p>{c.solution}</p></div>
+              <div><p class="case-tag case-tag--problem">Problema</p><p>{c.problem}</p></div>
+              <div><p class="case-tag case-tag--solution">Soluzione</p><p>{c.solution}</p></div>
             </div>
             <div class="stack case__result">
-              <p class="label">Risultato</p>
+              <p class="case-tag case-tag--result">Risultato</p>
               <div class="case__stats">
                 {c.stats.map((st) => (<div class="stat"><strong>{st.value}</strong><span>{st.label}</span></div>))}
                 {c.results.map((r) => (<div class="stat stat--qual"><span class="stat__check" aria-hidden="true">✓</span><span>{r}</span></div>))}
