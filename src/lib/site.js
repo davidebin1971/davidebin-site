@@ -22,6 +22,7 @@ export const NAV = [
   { label: 'Chi sono', href: '/#chi-sono' },
   { label: 'Cosa faccio', href: '/#cosa-faccio' },
   { label: 'Metodo', href: '/#metodo' },
+  { label: 'Casi', href: '/#casi' },
   { label: 'Passioni', href: '/#passioni' },
   { label: 'Blog', href: '/blog/', key: 'blog' },
 ];
