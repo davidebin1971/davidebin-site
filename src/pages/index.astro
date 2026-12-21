@@ -54,7 +54,17 @@ const cases = [
     ],
     results: ['Output in PDF e HTML', 'Introduzione delle sequenze 3D di manutenzione e ricambi'],
   },
-  // Caso 02 — da compilare
+  {
+    sector: 'PMI del settore del packaging alimentare',
+    problem: "Costi dell'ufficio tecnico altissimi. Disegni inaffidabili per gli errori e i continui copia e incolla.",
+    solution: "Metodo Extreme 3D di progettazione, librerie CAD 3D, vademecum per l'ufficio tecnico e codificatore automatico per SolidWorks.",
+    stats: [
+      { value: '2.500', label: 'ore/anno di progettazione in meno' },
+      { value: '100%', label: 'disegni affidabili' },
+      { value: '−25%', label: "sprechi dell'ufficio acquisti" },
+    ],
+    results: [],
+  },
   // Caso 03 — da compilare
 ].filter((c) => c.sector);
 
@@ -213,7 +223,7 @@ const passions = [
               <div class="case__stats">
                 {c.stats.map((st) => (<div class="stat"><strong>{st.value}</strong><span>{st.label}</span></div>))}
               </div>
-              <ul>{c.results.map((r) => <li>{r}</li>)}</ul>
+              {c.results.length > 0 && <ul>{c.results.map((r) => <li>{r}</li>)}</ul>}
             </div>
           </article>
         ))}
