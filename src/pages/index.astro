@@ -52,7 +52,10 @@ const cases = [
       { value: '3.000', label: 'ore/anno risparmiate' },
       { value: '−80%', label: 'tempi di consultazione' },
     ],
-    results: ['Output in PDF e HTML', 'Introduzione delle sequenze 3D di manutenzione e ricambi'],
+    results: [
+      { title: 'Output', text: 'PDF e HTML interattivi' },
+      { title: 'Sequenze 3D', text: 'per formazione, manutenzione e ricambi' },
+    ],
   },
   {
     sector: 'PMI del settore del packaging alimentare',
@@ -67,7 +70,7 @@ const cases = [
   },
   {
     sector: 'Azienda costruttrice di macchine utensili del Nord-Est',
-    problem: 'Cambio generazionale con figure apicali prossime alla pensione. Rischio altissimo di disperdere la conoscenza aziendale rimasta nella testa delle persone, nelle mail o nei faldoni sepolti in archivio.',
+    problem: 'Cambio generazionale con figure apicali prossime alla pensione.\nRischio altissimo di disperdere la conoscenza aziendale rimasta nella testa delle persone, nelle mail o nei faldoni sepolti in archivio.',
     solution: 'Cattura del sapere personale e digitalizzazione dei processi aziendali. Introduzione di una piattaforma di gestione della conoscenza basata sul CPK® Framework, su Notion e sugli agenti AI.',
     stats: [
       { value: '85%', label: 'del know-how aziendale recuperato' },
@@ -224,14 +227,14 @@ const passions = [
               <h3>{c.sector}</h3>
             </div>
             <div class="stack case__body">
-              <div><p class="case-tag case-tag--problem">Problema</p><p>{c.problem}</p></div>
+              <div><p class="case-tag case-tag--problem">Problema</p><p>{c.problem.split('\n').map((l, j) => (<>{j > 0 && <br />}{l}</>))}</p></div>
               <div><p class="case-tag case-tag--solution">Soluzione</p><p>{c.solution}</p></div>
             </div>
             <div class="stack case__result">
               <p class="case-tag case-tag--result">Risultato</p>
               <div class="case__stats">
                 {c.stats.map((st) => (<div class="stat"><strong>{st.value}</strong><span>{st.label}</span></div>))}
-                {c.results.map((r) => (<div class="stat stat--qual"><span class="stat__check" aria-hidden="true">✓</span><span>{r}</span></div>))}
+                {c.results.map((r) => (<div class="stat stat--qual"><span class="stat__check" aria-hidden="true">✓</span><span><strong>{r.title}</strong><br />{r.text}</span></div>))}
               </div>
             </div>
           </article>
