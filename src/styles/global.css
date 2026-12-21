@@ -302,6 +302,7 @@ a.post-card:hover .post-card__media img { transform: scale(1.03); }
 .stat strong { font-family: var(--font-serif); font-size: 36px; line-height: 40px; font-weight: 500; color: #1E6B45; }
 .stat span { font-size: 14px; line-height: 20px; color: #2F4F3E; }
 .stat--qual { background: var(--surface-sunken); flex-direction: row; align-items: flex-start; gap: 10px; }
-.stat--qual span { font-size: 15px; line-height: 22px; color: var(--ink); }
+.stat--qual span { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.stat--qual strong { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); }
 .stat--qual .stat__check { flex: none; width: 22px; height: 22px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-muted); font-size: 13px; line-height: 20px; text-align: center; }
 @media (max-width: 560px) { .stat strong { font-size: 30px; line-height: 34px; } }
