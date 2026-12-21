@@ -7,13 +7,13 @@ const posts = allPosts();
 const [featured, ...rest] = posts;
 const used = CATEGORIES.filter((c) => posts.some((p) => p.category === c));
 ---
-<Base title="Blog" description="Knowledge management, manifatturiero e AI per le PMI. E ogni tanto moto, musica e quello che mi capita." current="blog">
+<Base title="Blog" description="Knowledge management, manifatturiero e AI per le aziende. E ogni tanto moto, musica e quello che mi capita." current="blog">
   <section class="section" style="padding-bottom: 48px">
     <div class="container stack" style="gap: 20px">
       <div class="rule"></div>
       <p class="label">Blog</p>
       <h1 class="display" style="max-width: 760px">Scrivere per capire.</h1>
-      <p class="lead" style="max-width: 680px">Knowledge management, manifatturiero e AI per le PMI. E ogni tanto moto, musica e quello che mi capita.</p>
+      <p class="lead" style="max-width: 680px">Knowledge management, manifatturiero e AI per le aziende. E ogni tanto moto, musica e quello che mi capita.</p>
       {used.length > 1 && (
         <div class="row filters" role="group" aria-label="Filtra per categoria">
           <button class="chip" type="button" aria-pressed="true" data-filter="">Tutti</button>
