@@ -42,6 +42,22 @@ const brands = [
   },
 ];
 
+// Casi di successo: per aggiungerne uno, copia un blocco e compilalo. I casi senza "sector" non vengono mostrati.
+const cases = [
+  {
+    sector: 'Grande azienda del settore degli impianti di intralogistica',
+    problem: 'Vecchi manuali in Microsoft Word, scollegati tra loro e dalle reali richieste del cliente.',
+    solution: "Un processo di generazione della manualistica agganciato direttamente all'ufficio tecnico.",
+    stats: [
+      { value: '3.000', label: 'ore/anno risparmiate' },
+      { value: '−80%', label: 'tempi di consultazione' },
+    ],
+    results: ['Output in PDF e HTML', 'Introduzione delle sequenze 3D di manutenzione e ricambi'],
+  },
+  // Caso 02 — da compilare
+  // Caso 03 — da compilare
+].filter((c) => c.sector);
+
 // Per aggiungere una foto: mettila in public/img/passioni/ e scrivi qui il percorso in "img".
 const passions = [
   { num: '01 — Adventure touring', title: 'In moto sulle Alpi piemontesi', img: '/img/passioni/moto.jpg', alt: 'La Yamaha Super Ténéré blu parcheggiata su uno sterrato in quota, con le Alpi sullo sfondo',
@@ -170,6 +186,37 @@ const passions = [
             <div><strong>Integrazioni</strong><span>ERP · MRP · CRM · PDM · PLM</span></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASI DI SUCCESSO -->
+  <section class="section" id="casi">
+    <div class="container">
+      <div class="stack section-head">
+        <p class="label">Casi di successo</p>
+        <h2 class="h2">Risultati misurabili, ottenuti dentro le aziende.</h2>
+      </div>
+      <div class="stack cases">
+        {cases.map((c, i) => (
+          <article class="card case">
+            <div class="stack case__who">
+              <span class="num">Caso {String(i + 1).padStart(2, '0')}</span>
+              <h3>{c.sector}</h3>
+            </div>
+            <div class="stack case__body">
+              <div><p class="label label--muted">Problema</p><p>{c.problem}</p></div>
+              <div><p class="label label--muted">Soluzione</p><p>{c.solution}</p></div>
+            </div>
+            <div class="stack case__result">
+              <p class="label">Risultato</p>
+              <div class="case__stats">
+                {c.stats.map((st) => (<div class="stat"><strong>{st.value}</strong><span>{st.label}</span></div>))}
+              </div>
+              <ul>{c.results.map((r) => <li>{r}</li>)}</ul>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
