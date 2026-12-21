@@ -10,9 +10,9 @@ const latest = allPosts().slice(0, 3);
 
 const roles = [
   { title: 'Mechanical Project Manager', text: "Fondatore e direttore di uno studio tecnico di progettazione meccanica, da progettista senior nell'automotive e nel packaging alimentare." },
-  { title: 'Digital Doc Strategist', text: 'Manualistica Tecnica per Macchine Utensili, Impianti di Intralogistica e Packaging.' },
+  { title: 'Digital Doc Strategist', text: 'Manualistica tecnica per macchine utensili, impianti di intralogistica e packaging. Sequenze 3D interattive per manutenzione e ricambi.' },
   { title: 'Platform Advisor', text: "Affianco le direzioni nella scelta e nell'uso delle piattaforme cloud per comunicazione, collaborazione e knowledge base." },
-  { title: 'Patents & Prototypes', text: 'Sequenze 3D interattive per manutenzione e ricambi.' },
+  { title: 'Patents & Prototypes', text: 'Accompagno le idee dei clienti fino al prototipo e alla stesura del brevetto, facendo dialogare discipline diverse.' },
 ];
 
 const sectors = [
@@ -36,7 +36,7 @@ const brands = [
   },
   {
     name: 'CPK® Academy', label: 'Formazione · Direzioni', url: 'https://www.cpkacademy.it', host: 'cpkacademy.it',
-    text: 'Formazione operativa per CEO e direzioni di PMI manifatturiere.',
+    text: 'Formazione operativa per CEO e direzioni aziendali.',
     items: ['Cattura della conoscenza e mappatura dei processi', 'Configurazione dello stack tecnologico', "Operatività immediata con l'AI"],
     forWho: "Per imprenditori che vogliono portare l'azienda dalla testa di poche persone a un sistema condivisibile.",
   },
@@ -72,7 +72,7 @@ const passions = [
         <div class="rule"></div>
         <p class="label">Knowledge Strategist</p>
         <h1 class="display">Vent'anni di ufficio tecnico. Oggi metto in ordine la conoscenza delle aziende.</h1>
-        <p class="lead" style="max-width: 600px">Il sapere che fa funzionare un'azienda manifatturiera vive nella testa di poche persone, in cartelle condivise e in PDF che nessuno apre. Lo trasformo, con un Framework di mia invenzione, in un sistema che l'azienda possiede, ritrova e attiva con l'AI.</p>
+        <p class="lead" style="max-width: 600px">Il sapere che fa funzionare un'azienda manifatturiera vive nella testa di poche persone, in cartelle condivise e in PDF che nessuno apre. Lo trasformo, con il CPK® Framework, in un sistema che l'azienda possiede, ritrova e attiva con l'AI.</p>
         <div class="row actions">
           <a class="btn btn--primary btn--lg" href={SITE.calendar}>Prenota una call <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--secondary btn--lg" href="#contatti">Scrivimi</a>
@@ -110,8 +110,8 @@ const passions = [
         {roles.map((r, i) => (
           <div class="card stack role">
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{r.title}</h3>
-            <p class="small">{r.text}</p>
+            <p class="role-tag">{r.title}</p>
+            <p>{r.text}</p>
           </div>
         ))}
       </div>
@@ -157,7 +157,7 @@ const passions = [
         <div class="stack method">
           <h3 class="h3">Extreme 3D</h3>
           <p class="data">CAD 3D · PDM · Gestionale</p>
-          <p>Un metodo di mia invenzione ed un Vademecum per l'Ufficio Tecnico Meccanico che armonizza Cad 3D, PDM e Gestionale Aziendale. Inclusa la Codifica automatica di parti e assiemi e la distinta base.</p>
+          <p>Un metodo di mia invenzione e un vademecum per l'ufficio tecnico meccanico che armonizza CAD 3D, PDM e gestionale aziendale. Include la codifica automatica di parti e assiemi e la distinta base.</p>
           <p>Testato e implementato presso diversi clienti manifatturieri.</p>
         </div>
         <div class="stack method">
