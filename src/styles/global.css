@@ -291,8 +291,8 @@ a.post-card:hover .post-card__media img { transform: scale(1.03); }
 .case__body p:not(.label), .case__result li { color: var(--ink-muted); }
 .case__body .label { margin-bottom: 6px; }
 .case__result { gap: 16px; }
-.case__stats { display: flex; flex-wrap: wrap; gap: 16px; }
-.stat { flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--radius-md, 10px); background: var(--surface-sunken); }
+.case__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stat { flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--radius-md, 10px); background: var(--surface-sunken); }
 .stat strong { font-family: var(--font-serif); font-size: 36px; line-height: 40px; font-weight: 500; color: var(--accent-text); }
 .stat span { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
 .case__result ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 24px; }
